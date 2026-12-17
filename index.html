@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101b3b">
+<meta name="description" content="MindFitnes — permainan latihan otak untuk kanak-kanak berumur 9 hingga 12 tahun.">
+<title>MindFitnes | Brain Fitness 9–12</title>
+<style>
+:root{--navy:#101b3b;--ink:#17213b;--muted:#66718b;--bg:#f4f7ff;--card:#fff;--line:#e5eaf5;--purple:#7257e8;--cyan:#42c6d9;--green:#1b9d75;--orange:#f2a541;--pink:#ef6f9b;--shadow:0 12px 32px #18254b12}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif}button{font:inherit;cursor:pointer;border:0}button:focus-visible{outline:3px solid #42c6d9;outline-offset:3px}
+header{background:radial-gradient(circle at 85% 10%,#6554c9 0,transparent 28%),linear-gradient(130deg,#101b3b,#263e70);color:#fff;padding:26px max(20px,calc((100% - 1120px)/2)) 34px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-size:1.15rem;font-weight:900;letter-spacing:.4px}.brand span{color:#6ce0e8}.tag{font-size:.82rem;color:#d6def6;border:1px solid #ffffff35;border-radius:30px;padding:7px 12px}
+.hero{max-width:1120px;margin:34px auto 0}.hero h1{font-size:clamp(2rem,5vw,3.3rem);line-height:1.05;margin:0 0 12px}.hero p{max-width:650px;color:#dbe4ff;line-height:1.6;margin:0}.hero-stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}.pill{background:#ffffff18;border:1px solid #ffffff25;border-radius:14px;padding:10px 14px;font-size:.9rem}
+main{max-width:1120px;margin:0 auto;padding:26px 20px 60px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:10px 0 16px}.section-head h2{font-size:1.35rem;margin:0}.section-head p{margin:5px 0 0;color:var(--muted);font-size:.92rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}.game-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:19px;box-shadow:var(--shadow);display:flex;flex-direction:column;min-height:205px}.emoji{width:50px;height:50px;border-radius:15px;display:grid;place-items:center;font-size:1.7rem;background:#f0edff}.game-card h3{margin:13px 0 5px;font-size:1.05rem}.game-card p{color:var(--muted);font-size:.88rem;line-height:1.45;margin:0 0 15px;flex:1}.play{background:var(--navy);color:#fff;border-radius:12px;padding:11px 14px;font-weight:800}.play:hover{background:var(--purple)}
+.panel{display:none;background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:clamp(18px,4vw,30px);margin-top:20px}.panel.active{display:block}.panel-top{display:flex;align-items:center;justify-content:space-between;gap:12px}.panel h2{margin:0;font-size:1.35rem}.back{background:#eef1fa;color:#26365d;padding:9px 13px;border-radius:11px;font-weight:700}.instructions{color:var(--muted);line-height:1.5}.game-area{margin:22px 0;min-height:170px;display:grid;place-items:center}.question{font-size:clamp(1.25rem,4vw,2rem);font-weight:900;text-align:center;margin:10px}.answers{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;width:min(100%,650px);margin:14px auto}.answer{background:#f1f3fb;border:2px solid transparent;color:var(--ink);padding:14px 12px;border-radius:14px;font-size:1.1rem;font-weight:800}.answer:hover{border-color:var(--purple)}.answer.correct{background:#e4f8ef;border-color:var(--green)}.answer.wrong{background:#fff0f2;border-color:#e66b7d}
+.controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.primary{background:var(--purple);color:white;border-radius:12px;padding:12px 20px;font-weight:800}.secondary{background:#edf0fa;color:#26365d;border-radius:12px;padding:12px 20px;font-weight:800}.feedback{text-align:center;min-height:28px;font-weight:800;margin:10px}.scorebar{display:flex;justify-content:center;gap:18px;color:var(--muted);font-weight:700;font-size:.9rem}.memory-grid{display:grid;grid-template-columns:repeat(4,minmax(55px,90px));gap:9px;justify-content:center}.memory-tile{aspect-ratio:1;border-radius:13px;background:#253b6b;color:#fff;font-size:1.8rem;font-weight:900}.memory-tile.open,.memory-tile.done{background:#e8eaff;color:#293c75}.memory-tile.done{opacity:.55}
+.input-answer{width:min(100%,300px);padding:14px;border:2px solid var(--line);border-radius:12px;font-size:1.2rem;text-align:center}.timer{color:var(--orange);font-weight:900}
+footer{text-align:center;color:var(--muted);padding:20px;font-size:.85rem}.small{font-size:.8rem;color:var(--muted)}.progress{height:8px;background:#edf0fa;border-radius:9px;overflow:hidden;width:min(100%,520px);margin:14px auto}.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--purple),var(--cyan));width:0;transition:width .2s}
+@media(max-width:560px){header{padding:20px}.hero{margin-top:26px}.grid{grid-template-columns:1fr 1fr;gap:10px}.game-card{padding:14px;min-height:220px}.emoji{width:42px;height:42px}.game-card p{font-size:.82rem}.section-head{align-items:start;flex-direction:column}}
+@media(max-width:360px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><div class="brand">🧠 Mind<span>Fitnes</span></div><div class="tag">Edisi kanak-kanak · 9–12 tahun</div></div>
+ <div class="hero"><h1>Otak Cergas,<br>Idea Bergemerlapan!</h1><p>Jom cabar minda dengan permainan ringkas yang melatih ingatan, fokus, logik dan kreativiti. Belajar sambil bermain — ikut kemampuan sendiri.</p>
+ <div class="hero-stats"><div class="pill">🎯 7 permainan</div><div class="pill">⭐ Markah automatik</div><div class="pill">📱 Mesra telefon & tablet</div></div></div>
+</header>
+<main>
+ <div class="section-head"><div><h2>Pilih permainan</h2><p>Pilih satu cabaran dan cuba dapatkan skor terbaik.</p></div></div>
+ <section class="grid" id="gameList">
+  <article class="game-card"><div class="emoji">🃏</div><h3>Memory Match</h3><p>Padankan pasangan gambar dan latih daya ingatan.</p><button class="play" data-game="memory">Mula bermain</button></article>
+  <article class="game-card"><div class="emoji">🔢</div><h3>Nombor Misteri</h3><p>Cari nombor seterusnya dalam corak nombor.</p><button class="play" data-game="sequence">Mula bermain</button></article>
+  <article class="game-card"><div class="emoji">🧩</div><h3>Logik Pantas</h3><p>Jawab teka-teki logik dan pilih jawapan paling tepat.</p><button class="play" data-game="logic">Mula bermain</button></article>
+  <article class="game-card"><div class="emoji">🎨</div><h3>Kenal Corak</h3><p>Perhatikan simbol dan tentukan corak yang hilang.</p><button class="play" data-game="pattern">Mula bermain</button></article>
+  <article class="game-card"><div class="emoji">👀</div><h3>Fokus Warna</h3><p>Ikut arahan dengan teliti dan jangan terpedaya.</p><button class="play" data-game="focus">Mula bermain</button></article>
+  <article class="game-card"><div class="emoji">➗</div><h3>Matematik Pantas</h3><p>Latih kiraan tambah, tolak, darab dan bahagi.</p><button class="play" data-game="math">Mula bermain</button></article>
+  <article class="game-card"><div class="emoji">🔤</div><h3>Susun Perkataan</h3><p>Susun huruf bercampur menjadi perkataan BM.</p><button class="play" data-game="words">Mula bermain</button></article>
+ </section>
+ <section class="panel" id="panel" aria-live="polite">
+  <div class="panel-top"><h2 id="gameTitle">Permainan</h2><button class="back" id="backBtn">← Menu</button></div>
+  <p class="instructions" id="instructions"></p>
+  <div class="scorebar"><span id="round">Soalan 1/5</span><span id="score">Skor: 0</span><span id="time"></span></div>
+  <div class="progress"><span id="progress"></span></div>
+  <div class="game-area" id="gameArea"></div>
+  <div class="feedback" id="feedback" role="status"></div>
+  <div class="controls" id="controls"></div>
+ </section>
+ <section class="panel" id="resultPanel">
+  <div class="game-area"><div style="text-align:center"><div style="font-size:3rem">🏆</div><h2 id="resultTitle">Syabas!</h2><p id="resultText"></p></div></div>
+  <div class="controls"><button class="primary" id="againBtn">Main lagi</button><button class="secondary" id="homeBtn">Pilih permainan lain</button></div>
+ </section>
+ <p class="small" style="text-align:center;margin-top:25px">Nota: Permainan ini untuk latihan dan hiburan. Skor bukan ukuran IQ atau diagnosis kebolehan kanak-kanak.</p>
+</main>
+<footer>MindFitnes · Main dengan gembira, rehat secukupnya, dan terus mencuba 🌟</footer>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const games={
+ sequence:{title:"Nombor Misteri",desc:"Cari nombor yang melengkapkan urutan. Pilih jawapan yang betul.",questions:[
+  ["2, 4, 6, 8, ?",10,[10,11,12,14],"Tambah 2 setiap kali."],["3, 6, 12, 24, ?",48,[36,42,48,54],"Darab 2 setiap kali."],["5, 10, 15, 20, ?",25,[22,25,30,35],"Tambah 5 setiap kali."],["1, 4, 9, 16, ?",25,[20,24,25,36],"Ini ialah kuasa dua: 1², 2², 3², 4², 5²."],["2, 5, 9, 14, ?",20,[18,19,20,21],"Tambah 3, kemudian 4, kemudian 5, kemudian 6."]],
+ logic:{title:"Logik Pantas",desc:"Baca situasi dengan teliti. Fikir dahulu sebelum memilih.",questions:[
+  ["Ali lebih tinggi daripada Bakar. Bakar lebih tinggi daripada Chong. Siapakah paling tinggi?","Ali",["Ali","Bakar","Chong","Tidak pasti"],"Ali lebih tinggi daripada kedua-duanya."],["Semua burung ada sayap. Pipit ialah burung. Pipit ada…","Sayap",["Bulu sahaja","Sayap","Tanduk","Sirip"],"Pipit tergolong dalam kumpulan burung."],["Jika hari ini hari Selasa, 3 hari lagi ialah…","Jumaat",["Khamis","Jumaat","Sabtu","Ahad"],"Rabu (1), Khamis (2), Jumaat (3)."],["Ada 4 epal. Kamu ambil 2. Berapa epal yang kamu ada?","2",["1","2","3","4"],"Kamu mengambil 2 epal, jadi kamu ada 2."],["Lili lebih tua daripada Mira. Mira lebih tua daripada Nani. Siapa paling muda?","Nani",["Lili","Mira","Nani","Semua sama"],"Nani lebih muda daripada Mira dan Lili."]]},
+ pattern:{title:"Kenal Corak",desc:"Cari simbol yang menyambung corak dengan betul.",questions:[
+  ["🔴 🔵 🔴 🔵 🔴 ?", "🔵",["🔴","🔵","🟢","🟡"],"Corak berselang-seli merah dan biru."],["⭐ ⭐ 🌙 ⭐ ⭐ ?", "🌙",["⭐","🌙","☀️","❤️"],"Dua bintang diikuti satu bulan."],["🟩 🟩 🟨 🟩 🟩 ?", "🟨",["🟩","🟨","🟥","🟦"],"Dua hijau diikuti satu kuning."],["🐱 🐶 🐱 🐶 ?", "🐱",["🐱","🐶","🐰","🐼"],"Kucing dan anjing berselang-seli."],["🔺 🔵 🔵 🔺 🔵 🔵 ?", "🔺",["🔵","🔺","🟨","🟩"],"Satu segi tiga, dua bulatan."]]},
+ focus:{title:"Fokus Warna",desc:"Pilih NAMA warna yang disebut dalam arahan, bukan warna tulisan.",questions:[
+  ["Pilih perkataan yang bermaksud warna BIRU.","BIRU",["MERAH","BIRU","HIJAU","KUNING"],"Cari nama warna BIRU."],["Pilih perkataan yang bermaksud warna MERAH.","MERAH",["BIRU","UNGU","MERAH","HIJAU"],"Cari nama warna MERAH."],["Pilih perkataan yang bermaksud warna HIJAU.","HIJAU",["KUNING","HIJAU","MERAH","BIRU"],"Cari nama warna HIJAU."],["Pilih perkataan yang bermaksud warna KUNING.","KUNING",["UNGU","MERAH","BIRU","KUNING"],"Cari nama warna KUNING."],["Pilih perkataan yang bermaksud warna UNGU.","UNGU",["HIJAU","BIRU","UNGU","MERAH"],"Cari nama warna UNGU."]]},
+ math:{title:"Matematik Pantas",desc:"Kira dalam fikiran dan pilih jawapan. Tiada kalkulator diperlukan!",questions:[
+  ["24 + 18 = ?",42,[40,41,42,43],"24 + 18 = 42."],["9 × 7 = ?",63,[56,63,72,81],"9 darab 7 ialah 63."],["100 − 37 = ?",63,[53,63,67,73],"100 tolak 37 ialah 63."],["72 ÷ 8 = ?",9,[8,9,10,12],"72 bahagi 8 ialah 9."],["15 × 4 − 10 = ?",50,[40,45,50,60],"15 × 4 = 60, kemudian tolak 10 = 50."]]},
+ words:{title:"Susun Perkataan",desc:"Pilih perkataan sebenar daripada huruf yang telah dicampurkan.",questions:[
+  ["A K O T","OTAK",["KOTA","OTAK","KATO","TAKO"],"Huruf-huruf membentuk perkataan OTAK."],["U B K U","BUKU",["KUBU","BUKU","BOKU","KUBU"],"Perkataan yang dicari ialah BUKU."],["J A L A N","JALAN",["LAJAN","JALAN","JANAL","NAJAL"],"Huruf-huruf membentuk JALAN."],["A W A N","AWAN",["NAWA","AWAN","WANA","ANWA"],"Perkataan yang dicari ialah AWAN."],["B O L A","BOLA",["LABO","BOLA","OLAB","ALOB"],"Huruf-huruf membentuk BOLA."]]}
+};
+let current="",idx=0,points=0,answered=false,memFirst=null,memLock=false,memMatches=0,memMoves=0,memDeck=[];
+const titles={memory:"Memory Match"};
+function shuffle(a){return a.slice().sort(()=>Math.random()-.5)}
+function showPanel(id){$("panel").classList.toggle("active",id==="panel");$("resultPanel").classList.toggle("active",id==="resultPanel");$("gameList").style.display=id==="home"?"grid":"none"}
+function start(game){current=game;idx=0;points=0;answered=false;showPanel("panel");$("gameTitle").textContent=game==="memory"?titles.memory:games[game].title;$("instructions").textContent=game==="memory"?"Cari semua pasangan emoji yang sama. Ingat kedudukan kad yang telah dibuka.":"Soalan latihan — jawab lima cabaran.";if(game==="memory")startMemory();else renderQuestion()}
+function updateBar(){$("round").textContent=current==="memory"?"Padanan: "+memMatches+"/8":"Soalan "+(idx+1)+"/5";$("score").textContent="Skor: "+points;$("progress").firstElementChild.style.width=(current==="memory"?memMatches/8*100:idx/5*100)+"%"}
+function renderQuestion(){answered=false;const q=games[current].questions[idx];$("gameArea").innerHTML='<div style="width:100%"><div class="question"></div><div class="answers"></div></div>';$("gameArea").querySelector(".question").textContent=q[0];const box=$("gameArea").querySelector(".answers");shuffle(q[2]).forEach(v=>{const b=document.createElement("button");b.className="answer";b.textContent=v;b.addEventListener("click",()=>answer(b,v));box.appendChild(b)});$("feedback").textContent="";$("controls").innerHTML="";updateBar()}
+function answer(btn,value){if(answered)return;answered=true;const q=games[current].questions[idx],ok=String(value)===String(q[1]);if(ok){points+=20;btn.classList.add("correct");$("feedback").textContent="Betul! ⭐ "+q[3]}else{btn.classList.add("wrong");$("feedback").textContent="Belum tepat. Jawapan: "+q[1]+". "+q[3];Array.from($("gameArea").querySelectorAll(".answer")).forEach(b=>{if(b.textContent===String(q[1]))b.classList.add("correct")})}$("score").textContent="Skor: "+points;const next=document.createElement("button");next.className="primary";next.textContent=idx===4?"Lihat keputusan":"Soalan seterusnya";next.onclick=()=>{idx++;if(idx>=5)finish();else renderQuestion()};$("controls").appendChild(next)}
+function finish(){showPanel("resultPanel");const max=current==="memory"?160:100;$("resultTitle").textContent=points>=max*.8?"Hebat! 🌟":points>=max*.5?"Bagus, teruskan!":"Syabas kerana mencuba!";$("resultText").textContent="Skor kamu: "+points+" daripada "+max+". "+(points>=max*.8?"Kamu menunjukkan usaha yang cemerlang!":"Latihan sedikit demi sedikit membantu kamu belajar. Cuba sekali lagi jika mahu.") ;$("againBtn").onclick=()=>start(current);$("homeBtn").onclick=()=>showPanel("home")}
+function startMemory(){memDeck=shuffle(["🐼","🐸","🦊","🐯","🐵","🐧","🐙","🦋"].flatMap(x=>[x,x]));memFirst=null;memLock=false;memMatches=0;memMoves=0;$("gameArea").innerHTML='<div class="memory-grid" id="memoryGrid"></div>';$("controls").innerHTML="";$("feedback").textContent="";memDeck.forEach((emoji,i)=>{const b=document.createElement("button");b.className="memory-tile";b.textContent="?";b.dataset.emoji=emoji;b.dataset.index=i;b.addEventListener("click",()=>flip(b));$("memoryGrid").appendChild(b)});updateBar()}
+function flip(btn){if(memLock||btn.classList.contains("done")||btn.classList.contains("open"))return;btn.classList.add("open");btn.textContent=btn.dataset.emoji;if(!memFirst){memFirst=btn;return}memMoves++;if(memFirst.dataset.emoji===btn.dataset.emoji){memFirst.classList.add("done");btn.classList.add("done");memMatches++;points+=20;memFirst=null;$("feedback").textContent="Padanan tepat! 🎉";updateBar();if(memMatches===8){setTimeout(finish,500)}}else{memLock=true;const first=memFirst;memFirst=null;$("feedback").textContent="Belum sepadan. Cuba ingat kedudukannya.";setTimeout(()=>{first.classList.remove("open");btn.classList.remove("open");first.textContent="?";btn.textContent="?";memLock=false},750)}}
+document.querySelectorAll("[data-game]").forEach(b=>b.addEventListener("click",()=>start(b.dataset.game)));
+$("backBtn").addEventListener("click",()=>showPanel("home"));
+})();
+</script>
+</body>
+</html>
